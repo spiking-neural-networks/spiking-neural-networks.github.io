@@ -1,0 +1,36 @@
+---
+chapter: 2
+title: "Spikes and single-neuron models"
+slug: "spikes-and-single-neuron-models"
+summary: "Develops spiking as a computational primitive and surveys integrate-and-fire neuron models from simple LIF circuits to adaptive silicon implementations."
+demos: ["lif-neuron", "poisson-rate"]
+order: 2
+---
+
+This chapter introduces spiking as a computational primitive and develops the main neuron models used in neuromorphic computing, building up from simple integrate‑and‑fire dynamics to more complex adaptive models.[^7][^18][^21]
+
+### From rates to spikes
+
+Classical artificial neural networks abstract neurons as units that compute continuous activation functions of their inputs, typically based on weighted sums followed by sigmoids or rectified linear functions. In biological neural systems, communication happens through discrete action potentials—spikes—that are stereotyped in shape but variable in time, leading to coding schemes that can depend on both firing rates and precise spike timing. Spiking neural networks (SNNs) retain this discrete event structure: each neuron emits a train of spikes, and synapses transmit these events to downstream neurons with delays and weights.[^22][^23][^24][^25]
+
+Yamazaki et al. survey SNNs and emphasize that, depending on context, information can be represented by average firing rates over windows, by inter‑spike intervals, or by precise temporal patterns, and that each code has corresponding advantages for robustness, latency, and energy consumption. Pfeiffer and Pfeil likewise note that deep SNNs on neuromorphic hardware leverage spike sparsity to achieve low‑power inference, provided that algorithms are adapted to the event‑driven setting.[^23][^25][^26]
+
+### Integrate‑and‑fire family
+
+The simplest spiking neuron model is the leaky integrate‑and‑fire (LIF) neuron, which treats the membrane as a leaky integrator of synaptic input currents. When the membrane potential crosses a threshold, the neuron emits a spike and its voltage is reset, often followed by a refractory period during which it cannot spike again. This model captures key qualitative features of neuronal excitability while being amenable to efficient hardware and software implementation, making it the workhorse for many neuromorphic systems.[^23][^18][^21][^7]
+
+More sophisticated models add adaptation, spike‑frequency accommodation, or multiple compartments to capture dendritic dynamics. Indiveri et al. present silicon implementations of a variety of such models, including generalized integrate‑and‑fire neurons with additional state variables for threshold and adaptation currents, demonstrating that even complex spiking behaviors can be approximated by compact circuits. In software, survey articles on SNN models highlight the trade‑offs between biological realism, computational complexity, and suitability for deep architectures.[^18][^23][^21][^7]
+
+### Single‑neuron responses and coding examples
+
+To build intuition, it is helpful to consider simple experiments: a LIF neuron driven by constant current exhibits a characteristic firing rate that increases with input strength, offering a straightforward example of rate coding. When driven by time‑varying currents or synaptic inputs, the same neuron can encode temporal structure in its spike timing; for example, phase‑locking to periodic inputs or responding preferentially to specific temporal patterns. Poisson spike trains are often used as a neutral baseline, representing inputs with a given average rate but no temporal structure beyond randomness.[^22][^23][^21]
+
+Neuromorphic silicon neurons built in weak inversion can implement these behaviors with ultra‑low currents, and their device‑level noise can be harnessed to emulate stochastic spiking that may be beneficial for sampling and probabilistic computation. This establishes the basic vocabulary—spikes, rates, membrane dynamics—that later chapters will use when discussing networks, learning, and hardware.[^27][^7][^18]
+
+### Bibliography – Chapter 2
+
+- Indiveri, G., Chicca, E., Douglas, R. "Neuromorphic silicon neuron circuits." *Front. Neurosci.* 5, 73 (2011).[^8][^7][^18]
+- Exploring spiking neural networks: a comprehensive analysis of SNN models. *Front. Neurosci.* 17, 1240653 (2023).[^21]
+- Yamazaki, K. et al. "Spiking Neural Networks and Their Applications: A Review." *Brain Sciences* 12 (2022).[^23]
+- Pfeiffer, M., Pfeil, T. "Deep Learning With Spiking Neurons: Opportunities and Challenges." *Front. Neurosci.* 12, 774 (2018).[^25][^26]
+- Spike‑timing‑dependent plasticity overview entries (for timing‑based coding background).[^24][^22]

@@ -1,0 +1,37 @@
+---
+chapter: 3
+title: "Synapses, networks, and coding schemes"
+slug: "synapses-networks-and-coding"
+summary: "Covers synaptic dynamics, rate and temporal population codes, and canonical microcircuits including winner-take-all competition."
+demos: ["synaptic-integration", "winner-take-all"]
+order: 3
+---
+
+Having established single‑neuron dynamics, this chapter explains how synapses transform spike trains into postsynaptic currents, how small networks give rise to computation, and how different coding strategies emerge from network structure.[^7][^18][^23][^21]
+
+### Synaptic dynamics and postsynaptic currents
+
+At a biophysical level, a synapse converts a presynaptic spike into a transient postsynaptic conductance change with characteristic rise and decay kinetics, often approximated by exponential or alpha‑function time courses. In hardware and models, these dynamics can be implemented by simple first‑order filters that convolve spike trains with fixed kernels, yielding postsynaptic currents that drive membrane integration. Synaptic weights scale the amplitude of these currents, with positive weights representing excitatory synapses that depolarize the membrane and negative weights representing inhibitory synapses that hyperpolarize it.[^18][^21][^7]
+
+Indiveri et al. describe implementations of such synapses in silicon using transconductance amplifiers and capacitors that charge and discharge in response to events, demonstrating both current‑mode and conductance‑mode realizations. These circuits support configurable time constants and weight ranges, allowing designers to tune temporal integration windows and balance excitation and inhibition in neuromorphic networks.[^7][^18]
+
+### Rate coding, temporal coding, and population codes
+
+When many presynaptic neurons project to a postsynaptic neuron, the pattern of spikes across the population can represent information in several ways. In rate coding, the primary signal is the average firing rate of neurons over some window; in temporal coding, information is embedded in precise spike timing, relative phases, or sequences; and in population codes, the activity pattern across a group of neurons jointly encodes a variable, such as the direction of a stimulus or the value of a continuous parameter.[^23][^21]
+
+Review articles on SNNs highlight that different tasks exploit different codes: rate‑based schemes are often used when converting between deep ANNs and SNNs for image classification, while temporal codes appear in tasks like auditory processing, event‑based vision, and control. Neuromorphic systems must support both, since underlying hardware primitives (synapses, delays, refractory mechanisms) naturally allow for a spectrum of temporal behaviors.[^25][^18][^23][^7]
+
+### Microcircuits: feedforward, recurrent, and competitive networks
+
+Simple feedforward SNN layers can perform classification by driving output neurons associated with different classes and interpreting their firing rates or first‑spike times as confidence measures. Recurrent networks, including reservoirs and attractor networks, can implement memory, temporal integration, and pattern completion, leveraging recurrent excitatory and inhibitory loops to sustain or transform activity patterns.[^25][^21][^23]
+
+Inhibitory microcircuits play a central role in shaping network dynamics, as seen in winner‑take‑all (WTA) networks where lateral inhibition enforces competition so that only a subset of neurons remains active in response to a stimulus. Many neuromorphic chips provide architectural support for these patterns by allowing flexible connectivity, on‑chip synaptic delays, and programmable synaptic weights, making it possible to instantiate canonical microcircuits such as WTA, softmax‑like competition, and recurrent reservoirs directly in hardware.[^13][^9][^10][^11][^12][^21][^23]
+
+### Bibliography – Chapter 3
+
+- Indiveri, G., Chicca, E., Douglas, R. "Neuromorphic silicon neuron circuits." *Front. Neurosci.* 5, 73 (2011).[^8][^18][^7]
+- Yamazaki, K. et al. "Spiking Neural Networks and Their Applications: A Review." *Brain Sciences* 12 (2022).[^23]
+- Exploring spiking neural networks: a comprehensive analysis. *Front. Neurosci.* 17, 1240653 (2023).[^21]
+- Pfeiffer, M., Pfeil, T. "Deep Learning With Spiking Neurons: Opportunities and Challenges." *Front. Neurosci.* 12, 774 (2018).[^26][^25]
+- Schuman, C. D. et al. "A Survey of Neuromorphic Computing and Neural Networks in Hardware." arXiv:1705.06963 (2017).[^1][^3][^17]
+- Merolla, P. A. et al. "A million spiking‑neuron integrated circuit with a scalable communication network and interface." *Science* 345, 668–673 (2014).[^19][^9][^10]

@@ -1,0 +1,34 @@
+---
+chapter: 0
+title: "Orientation and motivation"
+slug: "orientation-and-motivation"
+summary: "Introduces neuromorphic computing from Carver Mead's vision through modern chips and emerging devices, framing the whitepaper's scope."
+demos: ["exponential-characteristics"]
+order: 0
+---
+
+Neuromorphic computing is the engineering discipline that uses electronic circuits and devices to emulate the organizational principles of nervous systems, rather than forcing brain‑like algorithms into conventional von Neumann architectures. It grew out of Carver Mead's realization that the physics of MOS transistors operated in weak inversion closely matches the physics of ion channels in neural membranes, making silicon a "native" medium for neuron‑like computation.[^1][^2][^3][^4][^5][^6]
+
+### From Mead's vision to a field
+
+In the late 1980s, Mead's book *Analog VLSI and Neural Systems* laid out a systematic program for building sensory and neural systems directly in CMOS, starting from device physics and simple circuits and working up to functional retinas and cochleae. Mead argued that when transistors are biased in weak inversion, their drain current depends exponentially on gate voltage, echoing the Boltzmann statistics that govern ion transport through biological membranes. This suggested that instead of fighting device variability and analog nonlinearities, engineers could explicitly exploit them to implement neural dynamics like integration, adaptation, and gain control in compact, low‑power circuits.[^2][^4][^5][^6]
+
+Early chips such as the adaptive "silicon retina" and "silicon cochlea" demonstrated that this philosophy could produce real‑time sensory processing systems whose outputs resembled those of biological circuits, while consuming orders of magnitude less power than digital signal‑processing pipelines of the time. These successes inspired a broader research community, helped crystallized at the Telluride Neuromorphic Engineering Workshops and institutions like the Institute of Neuroinformatics in Zurich, where analog and mixed‑signal neuromorphic VLSI became a sustained program rather than a sequence of isolated demonstrations.[^7][^5][^8][^6]
+
+### Why neuromorphics now?
+
+As the transistor count on digital chips continued to grow, mainstream computing hit power and data‑movement bottlenecks: memory walls, dark silicon, and data‑center‑scale energy budgets. For many workloads, especially those involving sensory data, most of the energy is spent shuttling data between memory and compute units rather than on the arithmetic itself. Neuromorphic systems offer a different set of trade‑offs: they co‑locate memory and computation in "synapses," operate in an event‑driven manner where nothing happens unless a spike occurs, and use sparse, local communication instead of global clocked buses.[^3][^5][^1]
+
+Large‑scale digital neuromorphic chips such as IBM's TrueNorth and Intel's Loihi show that it is possible to build million‑neuron, hundred‑million‑synapse systems that run in real time at tens of milliwatts, while solving classification, inference, and optimization tasks that would require much higher energy on CPUs and GPUs. At the same time, emerging non‑volatile devices such as memristors and phase‑change memories promise dense, analog, in‑memory synaptic arrays that could push neuromorphic computing further along the axes of density and energy efficiency. This whitepaper builds from device‑level physics up through neuron models, network dynamics, learning rules, and hardware architectures to equip the reader with a coherent mental model of this landscape.[^9][^10][^11][^12][^13][^14][^15][^16]
+
+### Bibliography – Chapter 0
+
+- Mead, C. *Analog VLSI and Neural Systems.* Addison‑Wesley, 1989.[^4][^2]
+- Mead, C. "Neuromorphic electronic systems." *Proc. IEEE* 78, 1629–1636 (1990).[^5]
+- Schuman, C. D. et al. "A Survey of Neuromorphic Computing and Neural Networks in Hardware." arXiv:1705.06963 (2017).[^17][^1][^3]
+- Indiveri, G. et al. "Neuromorphic silicon neuron circuits." *Front. Neurosci.* 5, 73 (2011).[^18][^8][^7]
+- Merolla, P. A. et al. "A million spiking‑neuron integrated circuit with a scalable communication network and interface." *Science* 345, 668–673 (2014).[^10][^19][^9]
+- Akopyan, F. et al. "TrueNorth: Design and Tool Flow of a 65 mW 1 Million Neuron Programmable Neurosynaptic Chip." *IEEE Trans. CAD* (2015).[^11]
+- Davies, M. et al. "Loihi: A Neuromorphic Manycore Processor with On‑Chip Learning." *IEEE Micro* 38, 82–99 (2018).[^12][^20][^13]
+- Mehonic, A. et al. "Roadmap to neuromorphic computing with emerging technologies." *APL Materials* 12, 109201 (2024).[^14][^15][^16]
+- Your neuromorphic computing primer (unpublished technical report).[^6]

@@ -1,0 +1,37 @@
+---
+interface Chapter {
+  chapter: number;
+  title: string;
+  slug: string;
+}
+
+interface Props {
+  chapters: Chapter[];
+  currentSlug?: string;
+}
+
+const { chapters, currentSlug } = Astro.props;
+---
+
+<aside class="sidebar">
+  <p class="sidebar__label">Chapters</p>
+  <nav aria-label="Chapter navigation">
+    <ul>
+      {
+        chapters.map((ch) => (
+          <li>
+            <a
+              href={`#chapter-${ch.chapter}`}
+              aria-current={currentSlug === ch.slug ? 'page' : undefined}
+            >
+              {ch.chapter}. {ch.title}
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a href="#references">References</a>
+      </li>
+    </ul>
+  </nav>
+</aside>

@@ -1,0 +1,96 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ChapterNav from '../components/ChapterNav.astro';
+import InteractiveDemo from '../components/InteractiveDemo.astro';
+import References from '../components/References.astro';
+import { FootnoteLink } from '../components/FootnoteLink';
+
+const chapters = (await getCollection('chapters')).sort((a, b) => a.data.order - b.data.order);
+
+const demoHints: Record<string, string> = {
+  'exponential-characteristics':
+    'Compare the exponential shapes of weak-inversion MOSFET current and a toy ion-channel conductance.',
+  'rc-membrane':
+    'Adjust R and C to see how the membrane time constant shapes charging dynamics.',
+  'weak-inversion':
+    'Sweep gate voltage to contrast subthreshold exponential behavior with strong-inversion response.',
+  'lif-neuron':
+    'Increase input current until the LIF neuron crosses threshold and emits spikes.',
+  'poisson-rate':
+    'Raise the Poisson rate and watch mean spike count scale with the underlying parameter.',
+  'synaptic-integration':
+    'Tune synaptic weights and observe how excitation and inhibition shape output spiking.',
+  'winner-take-all':
+    'Bias input drive to one excitatory neuron and watch lateral inhibition enforce competition.',
+  'stdp-curve':
+    'Move along the STDP window to see potentiation versus depression as a function of spike timing.',
+  'stdp-synapse':
+    'Choose pre-before-post versus post-before-pre pairings and track weight evolution.',
+  'surrogate-gradient':
+    'See how a smooth surrogate enables gradient descent on a non-differentiable spike.',
+  'event-energy':
+    'Compare estimated energy for dense clocked compute versus sparse event-driven spiking.',
+  'loihi-compartments':
+    'Vary compartment leaks and thresholds to explore flexible multi-compartment spiking patterns.',
+  'frame-vs-event':
+    'Increase motion speed and contrast to compare frame sampling with sparse event output.',
+  'event-edge-detector':
+    'Watch a simple LIF grid accumulate DVS-like events into edge-sensitive spiking.',
+  'spiking-reservoir':
+    'Change reservoir leak and connectivity to see how separability of input patterns changes.',
+  'associative-memory':
+    'Store a small pattern with STDP, then cue partially and observe pattern completion.',
+};
+
+const renderedChapters = await Promise.all(
+  chapters.map(async (entry) => {
+    const { Content, headings } = await render(entry, {
+      components: { FootnoteLink },
+    });
+    return { entry, Content, headings };
+  }),
+);
+---
+
+<BaseLayout>
+  <div class="layout">
+    <ChapterNav
+      chapters={chapters.map((c) => ({
+        chapter: c.data.chapter,
+        title: c.data.title,
+        slug: c.data.slug,
+      }))}
+    />
+
+    <main class="main">
+      <header class="hero">
+        <h1>Neuromorphic Computing</h1>
+        <p class="hero__subtitle">
+          An interactive whitepaper on spiking neural networks, neuromorphic hardware, and
+          event-driven intelligence — from transistor physics to modern chips.
+        </p>
+      </header>
+
+      {
+        renderedChapters.map(({ entry, Content }) => (
+          <article class="chapter" id={`chapter-${entry.data.chapter}`}>
+            <h2>
+              Chapter {entry.data.chapter} — {entry.data.title}
+            </h2>
+            <p class="chapter__summary">{entry.data.summary}</p>
+            <Content />
+            {entry.data.demos.map((demoId) => (
+              <InteractiveDemo
+                appId={demoId}
+                hint={demoHints[demoId]}
+              />
+            ))}
+          </article>
+        ))
+      }
+
+      <References />
+    </main>
+  </div>
+</BaseLayout>

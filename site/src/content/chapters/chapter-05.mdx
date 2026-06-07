@@ -1,0 +1,46 @@
+---
+chapter: 5
+title: "Neuromorphic hardware landscape"
+slug: "neuromorphic-hardware-landscape"
+summary: "Surveys analog and mixed-signal platforms, digital chips like TrueNorth and Loihi, event-based sensors, and emerging memristive devices."
+demos: ["event-energy", "loihi-compartments"]
+order: 5
+---
+
+This chapter surveys major neuromorphic platforms, from analog and mixed‑signal academic systems to industrial digital chips and emerging device‑level approaches.[^3][^6][^1]
+
+### Analog and mixed‑signal platforms
+
+Early neuromorphic systems sought to exploit analog CMOS directly, yielding platforms such as Neurogrid, BrainScaleS, and related VLSI arrays. Indiveri et al. review neuromorphic silicon neurons implemented in mixed‑signal VLSI, highlighting implementations where analog circuits handle neuron and synapse dynamics while digital logic manages configuration and communication. These systems often operate in accelerated real time—BrainScaleS, for example, runs neural dynamics orders of magnitude faster than biological time—making them useful for parameter sweeps and large‑scale simulation.[^6][^18][^8][^7]
+
+Schuman's survey discusses how wafer‑scale analog platforms offer impressive energy efficiency and physical density but face challenges in manufacturing variability, calibration, and programmability, especially as CMOS scales below older feature sizes. Mixed‑signal architectures compromise by keeping time‑critical, energy‑sensitive elements analog while relying on digital routing and configuration to manage complexity.[^1][^3][^6][^18][^7]
+
+### Digital neuromorphic chips: TrueNorth and Loihi
+
+IBM's TrueNorth architecture represents a milestone in digital neuromorphics, integrating 4096 neurosynaptic cores for a total of one million spiking neurons and 256 million synapses on a single 5.4‑billion‑transistor chip. Merolla et al. describe its tiled architecture, asynchronous packet‑switched network‑on‑chip, and event‑driven operation, achieving tens of milliwatts of power consumption for real‑time video processing tasks. Akopyan et al. expand on the design and tool flow, emphasizing an inference‑oriented programming model where networks are configured offline and then deployed as fixed‑weight spiking systems.[^9][^10][^11][^19]
+
+Intel's Loihi chip extends this line by adding on‑chip learning and more flexible neuron and synapse models. Davies et al. describe Loihi as a 60 mm² manycore processor in 14 nm technology, with 128 neuromorphic cores and three embedded x86 cores for coordination, supporting programmable learning rules, synaptic delays, hierarchical connectivity, and compartmental neuron models. Follow‑on work demonstrates Loihi's advantages in solving optimization problems such as LASSO and in supporting online continual learning, where local learning rules adapt weights during operation.[^50][^52][^12][^39][^20][^13]
+
+### Event‑based sensors and neuromorphic peripherals
+
+Neuromorphic computing is tightly linked to event‑based sensing, especially dynamic vision sensors (DVS) that output asynchronous brightness change events rather than frames. Lichtsteiner, Posch, and Delbrück's 128×128 temporal contrast vision sensor provides a canonical example: each pixel independently reports log‑intensity changes with microsecond latency and high dynamic range, producing sparse event streams suited to SNN processing. Gallego et al. survey event‑based vision comprehensively, covering sensor technologies, algorithms, and applications in robotics and high‑speed perception, and discuss how SNNs and neuromorphic hardware are natural processing substrates for such data.[^53][^54][^55][^56][^57][^58][^59][^6]
+
+### Emerging devices and post‑CMOS trajectories
+
+Emerging non‑volatile memories such as metal‑oxide memristors, phase‑change memories, and resistive RAM are being explored as synaptic elements in neuromorphic systems. Prezioso et al. demonstrate an integrated neuromorphic network implemented on a transistor‑free metal‑oxide memristor crossbar, trained in situ to classify simple patterns using a delta‑rule‑like algorithm, illustrating the potential for dense, analog, in‑memory computation. Chakma and collaborators describe memristive mixed‑signal neuromorphic systems where memristor crossbars implement synaptic matrices and CMOS circuits handle neuron dynamics and learning pulses, analyzing energy efficiency and robustness to device non‑idealities.[^60][^40][^41][^15][^16][^61][^42][^51][^14]
+
+Mehonic et al.'s roadmap article synthesizes the state of this field, mapping the space of emerging devices, circuit architectures, and system‑level challenges that must be addressed to realize large‑scale neuromorphic systems with emerging technologies. They emphasize issues such as variability, endurance, and integration with CMOS, as well as opportunities for analog computing and stochasticity exploitation in neuromorphic learning.[^15][^16][^27][^14]
+
+### Bibliography – Chapter 5
+
+- Schuman, C. D. et al. "A Survey of Neuromorphic Computing and Neural Networks in Hardware." arXiv:1705.06963 (2017).[^17][^3][^1]
+- Indiveri, G., Chicca, E., Douglas, R. "Neuromorphic silicon neuron circuits." *Front. Neurosci.* 5, 73 (2011).[^18][^8][^7]
+- Merolla, P. A. et al. "A million spiking‑neuron integrated circuit with a scalable communication network and interface." *Science* 345, 668–673 (2014).[^62][^10][^19][^9]
+- Akopyan, F. et al. "TrueNorth: Design and Tool Flow of a 65 mW 1 Million Neuron Programmable Neurosynaptic Chip." *IEEE Trans. CAD* (2015).[^11]
+- Davies, M. et al. "Loihi: A Neuromorphic Manycore Processor with On‑Chip Learning." *IEEE Micro* 38, 82–99 (2018).[^12][^39][^20][^50][^13]
+- Lichtsteiner, P., Posch, C., Delbrück, T. "A 128×128 120 dB 15 µs latency asynchronous temporal contrast vision sensor." *IEEE J. Solid‑State Circuits* 43, 566–576 (2008).[^55][^63][^64][^58][^53]
+- Gallego, G. et al. "Event‑Based Vision: A Survey." *IEEE TPAMI* 44, 154–180 (2022 revision of 2019 preprint).[^54][^56][^57][^59]
+- Prezioso, M. et al. "Training and operation of an integrated neuromorphic network based on metal‑oxide memristors." *Nature* 521, 61–64 (2015).[^41][^42][^51]
+- Chakma, G. et al. "Memristive Mixed‑Signal Neuromorphic Systems: Energy‑Efficient Learning at the Circuit‑Level." *IEEE JETCAS* 8, 103–119 (2018).[^40][^61][^60]
+- Mehonic, A. et al. "Roadmap to neuromorphic computing with emerging technologies." *APL Materials* 12, 109201 (2024).[^16][^14][^15]
+- Your neuromorphic computing primer (unpublished technical report).[^6]

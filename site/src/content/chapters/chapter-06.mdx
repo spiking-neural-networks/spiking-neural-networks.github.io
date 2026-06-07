@@ -1,0 +1,33 @@
+---
+chapter: 6
+title: "Event-based sensing and silicon retinas"
+slug: "event-based-sensing"
+summary: "Explains dynamic vision sensors, silicon retinas, and end-to-end neuromorphic pipelines that pair sparse event streams with spiking processors."
+demos: ["frame-vs-event", "event-edge-detector"]
+order: 6
+---
+
+Event‑based vision is both a mature neuromorphic application domain and an excellent pedagogical example of why spike‑based sensing and processing can outperform frame‑based approaches in certain regimes.[^56][^54][^6]
+
+### Principles of event‑based vision
+
+Dynamic vision sensors (DVS) differ from conventional cameras by operating asynchronously at the pixel level: each pixel independently monitors logarithmic brightness and emits an event when the change exceeds a threshold, encoding the time, location, and polarity of the change. This yields extremely high temporal resolution, high dynamic range, and sparse output, since only changing regions generate events. Lichtsteiner et al.'s 128×128 sensor is a canonical design, combining photoreceptor front‑ends with asynchronous digital logic to produce temporal contrast events at microsecond latencies.[^63][^64][^58][^53][^54][^55][^56]
+
+Gallego et al. provide a comprehensive survey of event‑based vision, covering sensor architectures, datasets, and algorithms for tasks such as feature detection, optical flow, SLAM, and recognition. They highlight how event cameras excel in scenarios with fast motion, challenging lighting, or strict power constraints, and how their output format aligns naturally with SNNs and neuromorphic hardware.[^57][^59][^54][^56]
+
+### Silicon retinas and neuromorphic pipelines
+
+Neuromorphic retinas predate modern DVS devices; Mead's "adaptive retina" and subsequent designs implemented early visual processing in analog CMOS, including spatial and temporal filtering, gain control, and edge enhancement. These chips produced continuous analog outputs or early forms of event‑driven signals, showing that matched physics can yield efficient sensory front‑ends. Modern DVS sensors can be viewed as successors that emphasize asynchronous digital outputs and compatibility with event‑driven processing chains.[^53][^54][^55][^56][^5][^6]
+
+End‑to‑end neuromorphic pipelines couple event sensors to neuromorphic processors such as TrueNorth and Loihi, where spiking networks perform tasks like gesture recognition, object tracking, and navigation. Surveys on SNN applications document numerous such systems, showing that sparse event streams and energy‑efficient spike processing pair well in mobile and embedded contexts.[^65][^10][^13][^9][^11][^12][^23]
+
+### Bibliography – Chapter 6
+
+- Lichtsteiner, P., Posch, C., Delbrück, T. "A 128×128 120 dB 15 µs latency asynchronous temporal contrast vision sensor." *IEEE J. Solid‑State Circuits* 43, 566–576 (2008).[^64][^58][^55][^63][^53]
+- Gallego, G. et al. "Event‑Based Vision: A Survey." *IEEE TPAMI* 44, 154–180 (2022).[^59][^54][^56][^57]
+- Mead, C. "Neuromorphic electronic systems." *Proc. IEEE* 78, 1629–1636 (1990).[^5]
+- Merolla, P. A. et al. "A million spiking‑neuron integrated circuit with a scalable communication network and interface." *Science* 345, 668–673 (2014).[^10][^19][^9]
+- Davies, M. et al. "Loihi: A Neuromorphic Manycore Processor with On‑Chip Learning." *IEEE Micro* 38, 82–99 (2018).[^20][^13][^12]
+- Yamazaki, K. et al. "Spiking Neural Networks and Their Applications: A Review." *Brain Sciences* 12 (2022).[^23]
+- "Exploring Neuromorphic Computing Based on Spiking Neural Networks." *ACM Computing Surveys*‑style overview.[^65]
+- Your neuromorphic computing primer (unpublished technical report).[^6]

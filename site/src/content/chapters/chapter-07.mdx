@@ -1,0 +1,39 @@
+---
+chapter: 7
+title: "Algorithms and applications on neuromorphic hardware"
+slug: "algorithms-and-applications"
+summary: "Connects SNN models and hardware to perception, robotics, continual learning, optimization, and scientific computing workloads."
+demos: ["spiking-reservoir", "associative-memory"]
+order: 7
+---
+
+This chapter connects SNN models and hardware capabilities to concrete applications in perception, control, and optimization.
+
+### Perception and classification
+
+A major application area is pattern recognition in vision and audition, where SNNs process either conventional frames or event streams. Conversion methods map trained deep ANNs to SNNs with similar architectures, preserving weights but interpreting activations as firing rates over time, enabling deployment on neuromorphic chips while reusing established training pipelines. Pfeiffer and Pfeil review such approaches, including weight and threshold balancing techniques that reduce latency and maintain accuracy in spiking form.[^66][^26][^25][^23]
+
+Yamazaki et al. catalog a wide range of SNN applications in computer vision and robotics, including spiking convolutional networks for image classification, event‑driven object detection, and motor pattern generation. Event‑based vision surveys provide detailed examples where SNNs running on neuromorphic hardware process DVS data for tasks like high‑speed tracking and SLAM, exploiting temporal sparsity and low latency.[^54][^56][^57][^59][^23]
+
+### Control, robotics, and continual learning
+
+Neuromorphic platforms are attractive for robotics, where energy, latency, and robustness to noise and partial failure are critical. SNN controllers can implement reflex‑like policies that couple sensory input to motor commands with very short delays, and local learning rules enable adaptation to changing environments. Recent work on Loihi 2 demonstrates online continual learning algorithms co‑designed with SNN architectures, achieving non‑stationary task adaptation while respecting on‑chip locality constraints.[^52][^3][^1][^23]
+
+Reviews of SNN learning approaches emphasize reinforcement and reward‑modulated methods that adjust synapses based on global success signals, providing a basis for training neuromorphic agents in navigation, manipulation, and other control tasks. Neuromorphic robotics case studies in survey papers and conference proceedings show that such systems can perform mapless navigation, obstacle avoidance, and gesture‑based interaction with low energy budgets.[^45][^46][^28][^65][^23]
+
+### Optimization and scientific computing
+
+Neuromorphic computing has also been applied to optimization and scientific computing problems, where SNN dynamics are used to solve constraint satisfaction or energy minimization tasks. Davies et al. highlight Loihi implementations of the Locally Competitive Algorithm for solving LASSO problems with superior energy‑delay products compared to CPU implementations, providing a concrete example of spike‑based computation outperforming conventional approaches on a well‑defined benchmark.[^39][^13][^12][^3][^1]
+
+Broader surveys of neuromorphic computing discuss applications in graph problems, combinatorial optimization, and probabilistic inference, often leveraging the natural dynamics of recurrent SNNs and the stochasticity of devices and neuron models. As surrogate‑gradient and other training methods mature, it is likely that more scientific and engineering workloads will become amenable to neuromorphic acceleration.[^27][^65][^3][^1]
+
+### Bibliography – Chapter 7
+
+- Pfeiffer, M., Pfeil, T. "Deep Learning With Spiking Neurons: Opportunities and Challenges." *Front. Neurosci.* 12, 774 (2018).[^26][^25]
+- Schuman, C. D. et al. "A Survey of Neuromorphic Computing and Neural Networks in Hardware." arXiv:1705.06963 (2017).[^3][^17][^1]
+- Yamazaki, K. et al. "Spiking Neural Networks and Their Applications: A Review." *Brain Sciences* 12 (2022).[^23]
+- Gallego, G. et al. "Event‑Based Vision: A Survey." *IEEE TPAMI* 44, 154–180 (2022).[^56][^57][^59][^54]
+- Neftci, E. O., Mostafa, H., Zenke, F. "Surrogate Gradient Learning in Spiking Neural Networks." *IEEE Signal Processing Magazine* 36, 51–63 (2019).[^28][^43][^44]
+- Davies, M. et al. "Loihi: A Neuromorphic Manycore Processor with On‑Chip Learning." *IEEE Micro* 38, 82–99 (2018).[^50][^13][^12][^39][^20]
+- "Exploring Neuromorphic Computing Based on Spiking Neural Networks." *ACM Computing Surveys*‑style overview.[^65]
+- Brown, S. D. et al. "Stochasticity in Neuromorphic Computing: Evaluating Randomness for Improved Performance." *ICECS* (2019).[^27]

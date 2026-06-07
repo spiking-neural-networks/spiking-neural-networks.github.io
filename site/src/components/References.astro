@@ -1,0 +1,26 @@
+---
+import { references } from '../data/references';
+
+const ids = Object.keys(references)
+  .map(Number)
+  .sort((a, b) => a - b);
+---
+
+<section class="references" id="references">
+  <h2>References</h2>
+  <ol>
+    {
+      ids.map((id) => {
+        const ref = references[id];
+        return (
+          <li id={`ref-${id}`} value={id}>
+            {ref.label ? <span>{ref.label}. </span> : null}
+            <a href={ref.url} target="_blank" rel="noopener noreferrer">
+              {ref.url}
+            </a>
+          </li>
+        );
+      })
+    }
+  </ol>
+</section>

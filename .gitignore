@@ -1,0 +1,10 @@
+node_modules/
+site/dist/
+site/.astro/
+stale-series/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+local/

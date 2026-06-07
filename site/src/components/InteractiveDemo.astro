@@ -1,0 +1,25 @@
+---
+interface Props {
+  appId: string;
+  title?: string;
+  hint?: string;
+}
+
+const { appId, title, hint } = Astro.props;
+const displayTitle = title ?? appId.replace(/-/g, ' ');
+const src = `/islands/${appId}.html`;
+---
+
+<section class="demo-block" id={`demo-${appId}`}>
+  <div class="demo-block__header">
+    <h4 class="demo-block__title">Interactive demo — {displayTitle}</h4>
+  </div>
+  <iframe
+    class="demo-block__frame"
+    src={src}
+    title={`Interactive demo: ${displayTitle}`}
+    loading="lazy"
+    sandbox="allow-scripts allow-same-origin allow-forms"
+  ></iframe>
+  {hint && <p class="demo-block__hint">{hint}</p>}
+</section>

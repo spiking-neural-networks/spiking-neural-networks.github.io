@@ -1,0 +1,37 @@
+---
+chapter: 1
+title: "Physical foundations: transistors, membranes, and energy"
+slug: "physical-foundations"
+summary: "Explains how weak-inversion transistor physics maps to neural membrane dynamics and why co-located, event-driven computation saves energy."
+demos: ["rc-membrane", "weak-inversion"]
+order: 1
+---
+
+The unifying idea in neuromorphic engineering is that both neurons and transistors can be understood as dynamical systems governed by simple physical laws, and that by matching operating regimes one can map neural equations into silicon circuits with remarkable efficiency.[^8][^2][^4][^7][^5]
+
+### MOSFETs in weak inversion and ion channels
+
+In a conventional digital design course, MOSFETs are introduced in strong inversion as essentially on/off switches with roughly quadratic current–voltage relationships. Mead's work reframed the same devices in weak (subthreshold) inversion, where the drain current scales approximately exponentially with the gate‑to‑source voltage, with a slope set by the thermal voltage and a subthreshold swing factor. This exponential behavior parallels the dependence of ionic current on membrane potential in Goldman–Hodgkin–Katz style descriptions, where fluxes of ions across channels are governed by Boltzmann factors tied to electrochemical gradients.[^2][^4][^5]
+
+In both cases, the system is noisy and device‑to‑device variations are significant, but large networks of such elements can nonetheless perform robust computations provided that they rely on relative rather than absolute values and incorporate adaptive mechanisms. This physical analogy supports the design of neuron circuits where membrane voltage is represented by a node voltage, leak by a conductance implemented with a transistor biased as a pseudo‑resistor, and synaptic input by current sources that inject or withdraw charge from a small capacitor.[^7][^18][^5][^8]
+
+### Membrane dynamics as RC circuits
+
+From an electrical engineering perspective, a neuron's membrane can be modeled as a capacitor in parallel with a set of conductances corresponding to leak and ion channels, driven by synaptic input currents. In the simplest leaky integrate‑and‑fire abstraction, the membrane voltage obeys a first‑order linear differential equation with a single time constant set by the product of membrane resistance and capacitance, integrating input current until a threshold is reached and a "spike" is emitted. Neuromorphic silicon neurons mirror this structure by using explicit capacitors and subthreshold transistors to implement the same dynamical equations in hardware, often achieving biological time constants with tiny currents and capacitances.[^21][^18][^8][^7]
+
+Indiveri and colleagues have cataloged a wide variety of such silicon neurons, from simple leaky integrate‑and‑fire circuits to biophysically detailed conductance‑based models, showing how different circuit topologies map to different neuron models and discussing the trade‑offs between area, power, and fidelity. These implementations demonstrate that the fundamental building blocks needed for neuromorphic computation can be realized in standard CMOS processes without resorting to exotic technologies.[^18][^8][^7]
+
+### Energy and event‑driven computation
+
+One of the strongest arguments for neuromorphic computation stems from energy considerations. Conventional processors separate memory and compute, leading to large dynamic energy costs for moving data back and forth, especially in deep memory hierarchies and distributed systems. Neuromorphic circuits instead store synaptic weights locally, co‑located with the computational elements that use them, and operate only when events (spikes) occur, which can drastically reduce switching activity when neural firing is sparse.[^1][^3][^5]
+
+Schuman et al. review how large‑scale neuromorphic platforms exploit these principles to achieve high energy efficiency, pointing out that energy per synaptic operation in neuromorphic hardware can be orders of magnitude lower than in general‑purpose architectures when temporal sparsity is high. Mead's earlier arguments about "adaptive analog" systems have thus evolved into concrete architectural advantages in modern silicon, particularly for always‑on, low‑power sensing and control applications.[^3][^5][^9][^10][^1]
+
+### Bibliography – Chapter 1
+
+- Mead, C. *Analog VLSI and Neural Systems.* Addison‑Wesley, 1989.[^4][^2]
+- Mead, C. "Neuromorphic electronic systems." *Proc. IEEE* 78, 1629–1636 (1990).[^5]
+- Indiveri, G., Chicca, E., Douglas, R. "Neuromorphic silicon neuron circuits." *Front. Neurosci.* 5, 73 (2011).[^8][^7][^18]
+- Schuman, C. D. et al. "A Survey of Neuromorphic Computing and Neural Networks in Hardware." arXiv:1705.06963 (2017).[^17][^1][^3]
+- Exploring spiking neural networks: a comprehensive analysis of models and applications. *Front. Neurosci.* 17, 1240653 (2023).[^21]
+- Your neuromorphic computing primer (unpublished technical report).[^6]
